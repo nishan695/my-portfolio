@@ -50,7 +50,7 @@ export const HERO_CONTENT: HeroContent = {
 
 export const ABOUT_CONTENT: AboutContent = {
   eyebrow: 'About',
-  headline: 'Co-building products, leading frontend, and shipping fast.',
+  headline: 'Building digital products. Leading frontend. Shipping ideas.',
   lead: "I'm a 20-year-old software developer who enjoys turning ideas into fast, responsive, and well-crafted digital products.",
   paragraphs: [
     "I'm currently a 3rd-semester Bachelor of Information Technology (BIT) student at WhiteHouse International College. Outside of classes, I co-founded YUVORA TECH, where I lead the frontend work—including building yuvoratech.com and leading frontend engineering on our ongoing products.",
