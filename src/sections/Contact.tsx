@@ -31,6 +31,8 @@ const revealItem: Variants = {
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error'
 
+const WEB3FORMS_ACCESS_KEY = 'cddf8008-e66e-430d-a837-403325ce0823'
+
 export function Contact() {
   const [copied, setCopied] = useState(false)
   const [name, setName] = useState('')
@@ -59,28 +61,26 @@ export function Contact() {
 
     try {
       const formData = new FormData()
+      formData.append('access_key', WEB3FORMS_ACCESS_KEY)
       formData.append('name', name)
       formData.append('email', email)
       formData.append('message', message)
-      formData.append('_subject', `Portfolio message from ${name}`)
-      formData.append('_template', 'table')
+      formData.append('subject', `Portfolio message from ${name}`)
+      formData.append('from_name', 'Nishan Singh Portfolio')
 
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(SITE_IDENTITY.email)}`,
-        {
-          method: 'POST',
-          headers: {
-            Accept: 'application/json',
-          },
-          body: formData,
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
         },
-      )
+        body: formData,
+      })
 
       const data = (await response.json()) as {
-        success?: string | boolean
+        success?: boolean
         message?: string
       }
-      if (!response.ok || data.success === false || data.success === 'false') {
+      if (!response.ok || !data.success) {
         throw new Error(data.message || 'Submission failed')
       }
 
