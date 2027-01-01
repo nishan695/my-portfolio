@@ -58,21 +58,21 @@ export function Contact() {
     setErrorMessage('')
 
     try {
+      const formData = new FormData()
+      formData.append('name', name)
+      formData.append('email', email)
+      formData.append('message', message)
+      formData.append('_subject', `Portfolio message from ${name}`)
+      formData.append('_template', 'table')
+
       const response = await fetch(
         `https://formsubmit.co/ajax/${encodeURIComponent(SITE_IDENTITY.email)}`,
         {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json',
             Accept: 'application/json',
           },
-          body: JSON.stringify({
-            name,
-            email,
-            message,
-            _subject: `Portfolio message from ${name}`,
-            _template: 'table',
-          }),
+          body: formData,
         },
       )
 
@@ -90,10 +90,16 @@ export function Contact() {
       setMessage('')
     } catch (error) {
       setStatus('error')
+      const rawMessage = error instanceof Error ? error.message : ''
+      const isNetworkError =
+        !rawMessage ||
+        rawMessage === 'Submission failed' ||
+        /failed to fetch|networkerror|load failed/i.test(rawMessage)
+
       setErrorMessage(
-        error instanceof Error && error.message !== 'Submission failed'
-          ? error.message
-          : 'Could not send right now. Please try WhatsApp or email directly.',
+        isNetworkError
+          ? 'Could not reach the form service (it may be blocked by a browser extension or network). Please use WhatsApp or open in your email app.'
+          : rawMessage,
       )
     }
   }
@@ -324,9 +330,16 @@ export function Contact() {
                 </div>
 
                 {status === 'error' && (
-                  <p role="alert" className="text-xs text-red-400">
-                    {errorMessage}
-                  </p>
+                  <div role="alert" className="space-y-2">
+                    <p className="text-xs text-red-400">{errorMessage}</p>
+                    <a
+                      href={`mailto:${SITE_IDENTITY.email}?subject=${encodeURIComponent(`Portfolio message from ${name || 'visitor'}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-hover hover:underline"
+                    >
+                      <Mail aria-hidden="true" className="h-3.5 w-3.5" />
+                      <span>Open pre-filled email instead</span>
+                    </a>
+                  </div>
                 )}
 
                 <div className="flex justify-end pt-2">
