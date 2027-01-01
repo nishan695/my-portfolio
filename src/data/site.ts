@@ -9,10 +9,10 @@ import type {
 export const SITE_IDENTITY: SiteIdentity = {
   name: 'Nishan Singh',
   handle: 'NISHAN.',
-  role: 'Co-Founder & Frontend Lead at YUVORA TECH',
+  role: 'Founder & Frontend Developer at YUVORA TECH',
   location: 'Kathmandu, Nepal',
   timezone: 'Asia/Kathmandu',
-  availability: 'Open to opportunities & collaborations',
+  availability: 'Open to remote, part-time, freelance & contract roles',
   email: 'hello.nishansingh@gmail.com',
   phone: '9767446287',
   whatsappUrl: 'https://wa.me/9779767446287',
@@ -41,45 +41,55 @@ export const HERO_CONTENT: HeroContent = {
     href: '#contact',
   },
   snapshot: [
-    { label: 'Role', value: 'Co-Founder & Frontend Lead' },
+    { label: 'Role', value: 'Founder & Frontend Developer' },
     { label: 'Company', value: 'YUVORA TECH' },
-    { label: 'Education', value: 'BIT (3rd Sem) · WhiteHouse International College' },
-    { label: 'Focus', value: 'Full-Stack, React Native & Dynamic UI' },
+    { label: 'Education', value: 'BIT · Himalayan WhiteHouse' },
+    { label: 'Focus', value: 'React, React Native & Product UI' },
   ],
 }
 
 export const ABOUT_CONTENT: AboutContent = {
   eyebrow: 'About',
   headline: 'Building digital products. Leading frontend. Shipping ideas.',
-  lead: "I'm a 20-year-old software developer who enjoys turning ideas into fast, responsive, and well-crafted digital products.",
+  lead: "I'm a BIT student and frontend-focused product builder who turns ideas into fast, responsive web and mobile interfaces.",
   paragraphs: [
-    "I'm currently a 3rd-semester Bachelor of Information Technology (BIT) student at WhiteHouse International College. Outside of classes, I co-founded YUVORA TECH, where I lead the frontend work—including building yuvoratech.com and leading frontend engineering on our ongoing products.",
-    'My work spans full-stack web development, React Native mobile apps, and dynamic interface design—focusing on clean architecture, smooth interactions, and software that feels great to use.',
+    "I'm currently pursuing a Bachelor of Information Technology (BIT) at Himalayan WhiteHouse International College (Purbanchal University) and hold a Full-Stack Development Certificate from SkillShikshya. As Founder of YUVORA TECH, I contribute to product direction, planning, frontend implementation, team coordination, and client communication.",
+    'My work centers on React, React Native, Expo, and JavaScript—building component-based UI, responsive layouts, role-based workflows, forms, and navigation. I am seeking junior frontend, React, or React Native roles as well as flexible remote, part-time, freelance, and contract opportunities.',
   ],
   facts: [
     {
-      label: 'Current Role',
-      value: 'Co-Founder & Frontend Lead · YUVORA TECH',
-      detail: 'Built yuvoratech.com · leading frontend across active products',
+      label: 'Experience & Leadership',
+      value: 'Founder & Frontend Developer · YUVORA TECH',
+      detail: 'Product direction, planning, frontend implementation, team coordination & client communication',
     },
     {
       label: 'Education',
-      value: 'BIT — 3rd Semester',
-      detail: 'WhiteHouse International College · Purbanchal University',
+      value: 'BIT — Currently Pursuing',
+      detail: 'Himalayan WhiteHouse International College · Purbanchal University',
+    },
+    {
+      label: 'Certification',
+      value: 'Full-Stack Development Certificate',
+      detail: 'SkillShikshya',
+    },
+    {
+      label: 'Availability',
+      value: 'Remote, Part-Time & Contract',
+      detail: 'Junior Frontend, React & React Native roles · Based in Kathmandu, Nepal',
     },
   ],
   stack: [
     {
-      category: 'Frontend & Dynamic Design',
-      items: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Motion', 'Vite'],
+      category: 'Languages & Web',
+      items: ['JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'React', 'Next.js', 'Tailwind CSS', 'Vite'],
     },
     {
-      category: 'Mobile & Full-Stack',
-      items: ['React Native', 'Expo', 'Node.js', 'REST APIs', 'Databases'],
+      category: 'Mobile & Product Work',
+      items: ['React Native', 'Expo', 'Component-Based UI', 'Responsive UI', 'Role-Based Interfaces', 'Forms & Navigation'],
     },
     {
-      category: 'Tools & Workflow',
-      items: ['Git', 'GitHub', 'Figma', 'Linux'],
+      category: 'Integration & Tools',
+      items: ['API Integration', 'REST APIs', 'Debugging', 'Git', 'GitHub', 'VS Code', 'Figma', 'Linux'],
     },
   ],
 }

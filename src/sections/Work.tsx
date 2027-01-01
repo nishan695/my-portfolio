@@ -51,25 +51,27 @@ function ProjectCard({ project }: { project: Project }) {
           >
             {project.title}
           </h3>
-          <span
-            className={cn(
-              'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px]',
-              project.status.tone === 'live'
-                ? 'border-accent-border bg-accent-subtle text-accent-hover'
-                : 'border-border-default bg-bg-tertiary text-text-muted',
-            )}
-          >
+          {project.status && (
             <span
-              aria-hidden="true"
               className={cn(
-                'h-1.5 w-1.5 rounded-full',
+                'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px]',
                 project.status.tone === 'live'
-                  ? 'bg-accent-hover'
-                  : 'bg-text-muted',
+                  ? 'border-accent-border bg-accent-subtle text-accent-hover'
+                  : 'border-border-default bg-bg-tertiary text-text-muted',
               )}
-            />
-            {project.status.label}
-          </span>
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'h-1.5 w-1.5 rounded-full',
+                  project.status.tone === 'live'
+                    ? 'bg-accent-hover'
+                    : 'bg-text-muted',
+                )}
+              />
+              {project.status.label}
+            </span>
+          )}
         </div>
 
         <p className="mt-3 text-sm leading-relaxed text-text-secondary">
@@ -210,7 +212,7 @@ export function Work() {
               initial="hidden"
               whileInView="visible"
               viewport={VIEWPORT_ONCE}
-              className="grid gap-6 md:grid-cols-2"
+              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
             >
               {PROJECTS.map((project) => (
                 <ProjectCard key={project.id} project={project} />

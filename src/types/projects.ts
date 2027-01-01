@@ -8,7 +8,7 @@ export interface Project {
   readonly title: string
   readonly description: string
   readonly role: string
-  readonly status: {
+  readonly status?: {
     readonly label: string
     readonly tone: 'live' | 'progress'
   }
